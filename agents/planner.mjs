@@ -23,8 +23,11 @@ const SAFE_FIXES = [
 
 // A "function" is a reusable recipe. This one prints a line with the time,
 // which the hackathon's timestamped log needs.
+// replaceAll swaps any line breaks for spaces, so text that came from the
+// internet can't fake extra lines in our log (SonarQube rule S5145).
 function log(message) {
-  console.log(`[${new Date().toISOString()}] [planner] ${message}`);
+  const safeMessage = String(message).replaceAll(/[\r\n]+/g, ' ');
+  console.log(`[${new Date().toISOString()}] [planner] ${safeMessage}`);
 }
 
 // Turns "vaish-9_validator.js:src/lib/isVAT.js" into "src/lib/isVAT.js".
